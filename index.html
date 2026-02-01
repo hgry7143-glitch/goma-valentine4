@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Goma Valentine 💘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+h1 {
+  font-size: 2.2rem;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff004f;
+  color: white;
+  position: absolute;
+}
+
+#no {
+  background: white;
+  color: #ff004f;
+  margin-top: 80px;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: float 5s infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Kiss animation */
+.kiss {
+  position: absolute;
+  font-size: 30px;
+  animation: kissPop 1s ease-out;
+}
+
+@keyframes kissPop {
+  from { transform: scale(0); opacity: 1; }
+  to { transform: scale(2); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>💘 Valentine Request — Goma Edition</h1>
+<p>Status: Pending Approval 😌</p>
+
+<p><b>Pros:</b> Loyal, Funny, Will buy snacks 🍫</p>
+<p><b>Cons:</b> Might miss you too much ❤️</p>
+
+<h2>👉 Goma, will you accept this proposal?</h2>
+
+<button id="yes">YES 💖</button>
+<button id="no">NO 😢</button>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+
+// YES button runs away 😈
+yes.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  yes.style.left = x + "px";
+  yes.style.top = y + "px";
+});
+
+// Funny NO button troll 😂
+no.addEventListener("click", () => {
+  no.innerText = ["Are you sure? 😏", "Try again 😜", "Wrong choice 💔", "Say YES 😈"][Math.floor(Math.random() * 4)];
+});
+
+// YES accepted 💞
+yes.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <h1>💞 GOMA SAID YES 💞</h1>
+    <h2>You just made me the happiest ❤️</h2>
+    <p>Now you're officially my Valentine 💋</p>
+  `;
+});
+
+// Floating hearts 💕
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.top = window.innerHeight + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 300);
+
+// Kiss pop 💋 on click
+document.addEventListener("click", (e) => {
+  const kiss = document.createElement("div");
+  kiss.className = "kiss";
+  kiss.innerHTML = "💋";
+  kiss.style.left = e.pageX + "px";
+  kiss.style.top = e.pageY + "px";
+  document.body.appendChild(kiss);
+  setTimeout(() => kiss.remove(), 1000);
+});
+</script>
+
+</body>
+</html>
